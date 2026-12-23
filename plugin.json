@@ -1,0 +1,89 @@
+{
+  "id": "io.bohica.font",
+  "name": "GB.mmfonts",
+  "description": "Applies a server-wide application font across Mattermost (web and desktop clients) for all users, selectable by System Admins from a System Console pull-down.",
+  "version": "26.12.1",
+  "min_server_version": "7.8.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/dist/plugin-linux-amd64"
+    }
+  },
+  "settings_schema": {
+    "header": "Choose the server-wide font applied throughout Mattermost (web and desktop clients) for every user. Only System Admins can change this setting. Connected clients update automatically when saved.",
+    "settings": [
+      {
+        "key": "FontFamily",
+        "display_name": "Application Font",
+        "type": "dropdown",
+        "help_text": "Select the font applied across the entire Mattermost interface for all users (default: Roboto). Open-source fonts (Roboto, Inter, Open Sans, Poppins, Montserrat, Geist, Lato, Source Sans) are bundled and served by this plugin. Proprietary and system fonts (Arial, Google Sans, Helvetica Neue, Helvetica, PingFang SC, Proxima Nova, Times New Roman) use the font installed on each user's device with a fallback stack. Code blocks remain monospace. Mobile apps do not load web plugins.",
+        "default": "roboto",
+        "options": [
+          {
+            "display_name": "Roboto (Default)",
+            "value": "roboto"
+          },
+          {
+            "display_name": "Inter",
+            "value": "inter"
+          },
+          {
+            "display_name": "Open Sans",
+            "value": "open-sans"
+          },
+          {
+            "display_name": "Arial",
+            "value": "arial"
+          },
+          {
+            "display_name": "Poppins",
+            "value": "poppins"
+          },
+          {
+            "display_name": "Montserrat",
+            "value": "montserrat"
+          },
+          {
+            "display_name": "Google Sans",
+            "value": "google-sans"
+          },
+          {
+            "display_name": "Helvetica Neue",
+            "value": "helvetica-neue"
+          },
+          {
+            "display_name": "Geist",
+            "value": "geist"
+          },
+          {
+            "display_name": "Helvetica",
+            "value": "helvetica"
+          },
+          {
+            "display_name": "PingFang SC",
+            "value": "pingfang-sc"
+          },
+          {
+            "display_name": "Lato",
+            "value": "lato"
+          },
+          {
+            "display_name": "Source Sans",
+            "value": "source-sans"
+          },
+          {
+            "display_name": "Proxima Nova",
+            "value": "proxima-nova"
+          },
+          {
+            "display_name": "Times New Roman",
+            "value": "times-new-roman"
+          }
+        ]
+      }
+    ]
+  },
+  "webapp": {
+    "bundle_path": "webapp/dist/main.js"
+  }
+}
