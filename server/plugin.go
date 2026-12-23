@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	pluginID      = "io.bohica.font"
+	pluginID      = "io.gb.mmfonts"
 	pluginVersion = "26.12.1"
 	wsEventName   = "font_changed"
 )

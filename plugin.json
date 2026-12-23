@@ -1,5 +1,5 @@
 {
-  "id": "io.bohica.font",
+  "id": "io.gb.mmfonts",
   "name": "GB.mmfonts",
   "description": "Applies a server-wide application font across Mattermost (web and desktop clients) for all users, selectable by System Admins from a System Console pull-down.",
   "version": "26.12.1",

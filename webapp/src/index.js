@@ -3,7 +3,7 @@
 (function () {
     'use strict';
 
-    var PLUGIN_ID = 'io.bohica.font';
+    var PLUGIN_ID = 'io.gb.mmfonts';
     var STYLE_ID = 'bohica-font-plugin-style';
     var API_URL = '/plugins/' + PLUGIN_ID + '/api/v1/font';
     var FONT_BASE = '/plugins/' + PLUGIN_ID + '/fonts/';

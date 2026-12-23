@@ -17,12 +17,12 @@ Roboto, Inter, Open Sans, Poppins, Montserrat, Geist, Lato, and Source Sans are 
 cd server
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/plugin-linux-amd64 .
 cd ..
-mkdir -p stage/io.bohica.font/server/dist stage/io.bohica.font/webapp/dist
-cp plugin.json stage/io.bohica.font/
-cp server/dist/plugin-linux-amd64 stage/io.bohica.font/server/dist/
-cp webapp/dist/main.js stage/io.bohica.font/webapp/dist/
-cp -r licenses stage/io.bohica.font/
-tar -czf io.bohica.font-$(python3 -c "import json;print(json.load(open('plugin.json'))['version'])").tar.gz -C stage io.bohica.font
+mkdir -p stage/io.gb.mmfonts/server/dist stage/io.gb.mmfonts/webapp/dist
+cp plugin.json stage/io.gb.mmfonts/
+cp server/dist/plugin-linux-amd64 stage/io.gb.mmfonts/server/dist/
+cp webapp/dist/main.js stage/io.gb.mmfonts/webapp/dist/
+cp -r licenses stage/io.gb.mmfonts/
+tar -czf io.gb.mmfonts-$(python3 -c "import json;print(json.load(open('plugin.json'))['version'])").tar.gz -C stage io.gb.mmfonts
 ```
 
 The bundled fonts in `server/fonts/` and their licenses in `server/licenses/` are embedded into the server binary at build time.
