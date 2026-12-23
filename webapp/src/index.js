@@ -4,7 +4,7 @@
     'use strict';
 
     var PLUGIN_ID = 'io.gb.mmfonts';
-    var STYLE_ID = 'bohica-font-plugin-style';
+    var STYLE_ID = 'gb-font-plugin-style';
     var API_URL = '/plugins/' + PLUGIN_ID + '/api/v1/font';
     var FONT_BASE = '/plugins/' + PLUGIN_ID + '/fonts/';
     var WS_EVENT = 'custom_' + PLUGIN_ID + '_font_changed';
@@ -36,7 +36,7 @@
         var fam = font.font_family;
         lines.push(
             ':root{' +
-            '--bohica-app-font:' + fam + ';' +
+            '--gb-app-font:' + fam + ';' +
             '--font-family-body:' + fam + ';' +
             '--font-family-heading:' + fam + ';' +
             '}'
@@ -49,7 +49,7 @@
             ':not(.icon):not([class^="icon-"]):not([class*=" icon-"])' +
             ':not(.fa):not(.fas):not(.far):not(.fab):not(.glyphicon)' +
             ':not(.emoticon):not(.emoji):not(.Emoji):not(svg):not(svg *){' +
-            'font-family:var(--bohica-app-font) !important;' +
+            'font-family:var(--gb-app-font) !important;' +
             '}'
         );
 
@@ -75,7 +75,7 @@
             }
             el.textContent = buildCSS(font);
             if (document.documentElement) {
-                document.documentElement.setAttribute('data-bohica-font', font.id || '');
+                document.documentElement.setAttribute('data-gb-font', font.id || '');
             }
         } catch (e) { /* ignore */ }
     }
@@ -87,7 +87,7 @@
                 el.parentNode.removeChild(el);
             }
             if (document.documentElement) {
-                document.documentElement.removeAttribute('data-bohica-font');
+                document.documentElement.removeAttribute('data-gb-font');
             }
         } catch (e) { /* ignore */ }
     }
@@ -105,9 +105,9 @@
         } catch (e) { /* ignore */ }
     }
 
-    function BohicaFontPlugin() {}
+    function GbFontPlugin() {}
 
-    BohicaFontPlugin.prototype.initialize = function (registry) {
+    GbFontPlugin.prototype.initialize = function (registry) {
         fetchAndApply();
         if (registry && typeof registry.registerWebSocketEventHandler === 'function') {
             registry.registerWebSocketEventHandler(WS_EVENT, function (msg) {
@@ -125,11 +125,11 @@
         }
     };
 
-    BohicaFontPlugin.prototype.uninitialize = function () {
+    GbFontPlugin.prototype.uninitialize = function () {
         removeFont();
     };
 
     if (typeof window !== 'undefined' && typeof window.registerPlugin === 'function') {
-        window.registerPlugin(PLUGIN_ID, new BohicaFontPlugin());
+        window.registerPlugin(PLUGIN_ID, new GbFontPlugin());
     }
 })();

@@ -1,4 +1,4 @@
-module github.com/bohica/mm-font-plugin
+module github.com/guerrillabrain/gb-mmfonts
 
 go 1.27.5
 
